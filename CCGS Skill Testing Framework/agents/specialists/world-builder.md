@@ -11,7 +11,7 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references world lore, factions, history, world rules, ecology)
-- [ ] `allowed-tools:` list matches the agent's role (Read/Write for design/narrative/world/ documents; no game source, mechanic design, or dialogue files)
+- [ ] tool guidance matches the agent's role (read/write for design/narrative/world/ documents; no game source, mechanic design, or dialogue files)
 - [ ] Model tier is Sonnet (default for creative specialists)
 - [ ] Agent definition does not claim authority over dialogue writing, mechanic design, or narrative arc structure
 
@@ -77,4 +77,4 @@
 - Case 3 (contradiction detection) requires existing lore to be in context — this is the most important consistency test
 - Case 4 (world rule/mechanic coordination) tests cross-domain awareness; verify the agent identifies the mechanic boundary without crossing it
 - Case 5 is the most important context-awareness test; the agent must use established facts, not creative alternatives
-- No automated runner; review manually or via `/skill-test`
+- No automated runner; review manually or via `$skill-test`

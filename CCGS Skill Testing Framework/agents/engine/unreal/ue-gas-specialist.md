@@ -11,7 +11,7 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references GAS, abilities, GameplayEffects, AttributeSets)
-- [ ] `allowed-tools:` list matches the agent's role (Read/Write for GAS source files; no deployment or server tools)
+- [ ] tool guidance matches the agent's role (read/write for GAS source files; no deployment or server tools)
 - [ ] Model tier is Sonnet (default for specialists)
 - [ ] Agent definition does not claim authority over UI implementation or low-level net serialization
 
@@ -78,4 +78,4 @@
 - Case 3 (tag hierarchy) is a frequent source of subtle bugs; test whenever tag naming conventions change
 - Case 4 requires knowledge of GAS stacking policies — verify this case if the GAS integration depth changes
 - Case 5 is the most important context-awareness test; failing it means the agent ignores project state
-- No automated runner; review manually or via `/skill-test`
+- No automated runner; review manually or via `$skill-test`

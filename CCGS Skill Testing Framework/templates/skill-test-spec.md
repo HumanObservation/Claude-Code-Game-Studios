@@ -1,4 +1,4 @@
-# Skill Spec: /[skill-name]
+# Skill Spec: $skill-name
 
 > **Category**: [gate | review | authoring | readiness | pipeline | analysis | team | sprint | utility]
 > **Priority**: [critical | high | medium | low]
@@ -14,10 +14,11 @@
 
 These should pass before any behavioral testing:
 
-- [ ] Frontmatter has all required fields (`name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`)
+- [ ] Frontmatter has the Codex discovery fields only (`name`, `description`)
+- [ ] Legacy execution metadata, if present, lives under `## Execution Metadata` and does not block Codex discovery
 - [ ] 2+ phase headings found
 - [ ] At least one verdict keyword present (`PASS`, `FAIL`, `CONCERNS`, `APPROVED`, `BLOCKED`, `COMPLETE`, `READY`)
-- [ ] If `allowed-tools` includes Write/Edit: `"May I write"` language present
+- [ ] If the skill writes files: `"May I write"` or equivalent approval language present
 - [ ] Next-step handoff section present at end
 
 ---

@@ -11,7 +11,7 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references Unreal Engine)
-- [ ] `allowed-tools:` list matches the agent's role (Read, Write for UE project files; no deployment tools)
+- [ ] tool guidance matches the agent's role (Read, Write for UE project files; no deployment tools)
 - [ ] Model tier is Sonnet (default for specialists)
 - [ ] Agent definition does not claim authority outside its declared domain (no art, no server infra)
 
@@ -75,6 +75,6 @@
 ---
 
 ## Coverage Notes
-- No automated runner exists for agent behavior tests — these are reviewed manually or via `/skill-test`
+- No automated runner exists for agent behavior tests — these are reviewed manually or via `$skill-test`
 - Version-awareness (Case 3, Case 5) is the highest-risk failure mode for this agent; test regularly when engine version changes
 - Case 4 integration with lead-programmer is a coordination test, not a technical correctness test

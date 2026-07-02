@@ -134,7 +134,7 @@ Every agent interaction should follow this pattern:
 11. AGENT WRITES FILE
     Agent: [Uses Write tool]
            "Created design/gdd/crafting-system.md. Would you like me to run
-            /design-review to validate it against the standard?"
+            $design-review to validate it against the standard?"
 ```
 
 ---
@@ -215,15 +215,15 @@ Agent: [Writes code, runs through gameplay-code rule checks, fixes issues]
 
 ### 🎯 Brainstorming Tasks
 
-**Example:** `/brainstorm roguelike`
+**Example:** `$brainstorm roguelike`
 
 ```
 ❌ WRONG:
-User: "/brainstorm roguelike"
+User: "$brainstorm roguelike"
 Skill: [Generates 1 concept and writes it to design/concept.md]
 
 ✅ RIGHT:
-User: "/brainstorm roguelike"
+User: "$brainstorm roguelike"
 Skill: "I'll help you brainstorm roguelike concepts using professional
        ideation frameworks. First:
 
@@ -329,124 +329,41 @@ Skill: "Writing design/concept.md..."
 
 ---
 
-## 🎛️ Structured Decision UI (AskUserQuestion)
+## Structured Decision UI (Codex)
 
-Use the `AskUserQuestion` tool to present decisions as a **selectable UI** instead
-of plain markdown text. This gives the user a clean interface to pick from options
-(or type "Other" for a custom answer).
+Use Codex structured input when it is available; otherwise present the same
+decision options in conversation and wait for the user to choose. The tool name
+is runtime-specific, so project instructions should describe the interaction
+pattern instead of requiring a platform-specific tool.
 
-### The Explain → Capture Pattern
+### The Explain -> Capture Pattern
 
-Detailed reasoning doesn't fit in the tool's short descriptions. So use a two-step
+Detailed reasoning does not belong in short option descriptions. Use a two-step
 pattern:
 
-1. **Explain first** — Write your full expert analysis in conversation text:
-   detailed pros/cons, theory references, example games, pillar alignment. This is
-   where the reasoning lives.
+1. **Explain first** -- Write the full expert analysis in conversation text:
+   detailed pros/cons, theory references, example games, pillar alignment, and
+   downstream consequences.
 
-2. **Capture the decision** — Call `AskUserQuestion` with concise option labels
-   and short descriptions. The user picks from the UI or types a custom answer.
+2. **Capture the decision** -- Present 2-4 concise options with short labels,
+   one-sentence trade-offs, and mark the preferred option with "(Recommended)".
+   Use Codex structured input when available; otherwise ask in plain conversation.
 
-### When to Use AskUserQuestion
+### When to Use Structured Input
 
-✅ **Use it for:**
-- Every decision point where you'd present 2-4 options
+Use it for:
+- Every decision point where you would present 2-4 options
 - Initial clarifying questions with constrained answers
-- Batching up to 4 independent questions in one call
+- Batching up to 4 independent questions when the UI supports it
 - Next-step choices ("Draft formulas or refine rules first?")
-- Architecture decisions ("Static utility or singleton?")
+- Architecture decisions ("Static utility or service object?")
 - Strategic choices ("Simplify scope, slip deadline, or cut feature?")
 
-❌ **Don't use it for:**
-- Open-ended discovery questions ("What excites you about roguelikes?")
-- Single yes/no confirmations ("May I write to file?")
-- When running as a Task subagent (tool may not be available)
-
-### Format Guidelines
-
-- **Labels**: 1-5 words (e.g., "Hybrid Discovery", "Full Randomized")
-- **Descriptions**: 1 sentence summarizing the approach and key trade-off
-- **Recommended**: Add "(Recommended)" to your preferred option's label
-- **Previews**: Use `markdown` field for comparing code structures or formulas
-- **Multi-select**: Use `multiSelect: true` when choices aren't mutually exclusive
-
-### Example — Multi-Question Batch (Clarifying Questions)
-
-After introducing the topic in conversation, batch constrained questions:
-
-```
-AskUserQuestion:
-  questions:
-    - question: "Should crafting recipes be discovered or learned?"
-      header: "Discovery"
-      options:
-        - label: "Experimentation"
-          description: "Players discover by trying combinations — high mystery"
-        - label: "NPC/Book Learning"
-          description: "Recipes taught explicitly — accessible, lower mystery"
-        - label: "Tiered Hybrid"
-          description: "Basic recipes learned, advanced discovered — best of both"
-    - question: "How punishing should failed crafts be?"
-      header: "Failure"
-      options:
-        - label: "Materials Lost"
-          description: "All consumed on failure — high stakes, risk/reward"
-        - label: "Partial Recovery"
-          description: "50% returned — moderate risk"
-        - label: "No Loss"
-          description: "Materials returned, only time spent — forgiving"
-```
-
-### Example — Design Decision (After Full Analysis)
-
-After writing the full pros/cons analysis in conversation text:
-
-```
-AskUserQuestion:
-  questions:
-    - question: "Which crafting approach fits your vision?"
-      header: "Approach"
-      options:
-        - label: "Hybrid Discovery (Recommended)"
-          description: "Discovery base with earned hints — balances exploration and accessibility"
-        - label: "Full Discovery"
-          description: "Pure experimentation — maximum mystery, risk of frustration"
-        - label: "Hint System"
-          description: "Progressive hints reveal recipes — accessible but less surprise"
-```
-
-### Example — Strategic Decision
-
-After presenting the full strategic analysis with pillar alignment:
-
-```
-AskUserQuestion:
-  questions:
-    - question: "How should we handle crafting scope for Alpha?"
-      header: "Scope"
-      options:
-        - label: "Simplify to Core (Recommended)"
-          description: "Recipe discovery only, 10 recipes — makes deadline, pillar visible"
-        - label: "Full Implementation"
-          description: "Complete system, 30 recipes — slips Alpha by 1 week"
-        - label: "Cut Entirely"
-          description: "Drop crafting, focus on combat — deadline met, pillar missing"
-```
-
-### Team Skill Orchestration
-
-In team skills, subagents return their analysis as text. The **orchestrator**
-(main session) calls `AskUserQuestion` at each decision point between phases:
-
-```
-[game-designer returns 3 combat approaches with analysis]
-
-Orchestrator uses AskUserQuestion:
-  question: "Which combat approach should we develop?"
-  options: [concise summaries of the 3 approaches]
-
-[User picks → orchestrator passes decision to next phase]
-```
+Do not use it for:
+- Open-ended creative prompts
+- Long-form explanation
+- File-write approval when a direct textual confirmation is clearer
+- Questions where the user needs to provide a path, paragraph, or pasted data
 
 ---
 
@@ -558,10 +475,10 @@ Agents should be:
 
 ## 🎯 Applying This to Team Skills
 
-Team skills (like `/team-combat`) orchestrate multiple agents, but still collaborative:
+Team skills (like `$team-combat`) orchestrate multiple agents, but still collaborative:
 
 ```
-User: "/team-combat 'grappling hook ability'"
+User: "$team-combat 'grappling hook ability'"
 
 Skill (Coordinator):
 "I'll coordinate the combat team to design and implement the grappling hook.
@@ -602,7 +519,7 @@ Skill (Coordinator):
 "All 4 subsystems implemented. Would you like me to:
  A) Have gameplay-programmer integrate them now
  B) Let you test each independently first
- C) Run /code-review before integration?"
+ C) Request code review before integration?"
 ```
 
 The orchestration is automated, but **decision points stay with the user**.
@@ -680,9 +597,9 @@ WHEN implementing:
 
 This principle has been fully embedded across the project:
 
-- **CLAUDE.md** — Collaboration protocol section added
-- **All 48 agent definitions** — Updated to enforce question-asking and approval
+- **AGENTS.md** — Collaboration protocol section added
+- **All 49 Codex agent definitions** — Updated to enforce question-asking and approval
 - **All skills** — Updated to require approval before writing
 - **WORKFLOW-GUIDE.md** — Rewritten with collaborative examples
 - **README.md** — Clarifies collaborative (not autonomous) design
-- **AskUserQuestion tool** — Integrated into 16 skills for structured option UI
+- **Codex structured input flow** — Used for constrained decisions when available

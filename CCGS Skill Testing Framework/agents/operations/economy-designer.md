@@ -11,7 +11,7 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references economy, loot tables, progression curves, balance)
-- [ ] `allowed-tools:` list matches the agent's role (Read/Write for design/balance/ documents; no code or analytics tools)
+- [ ] tool guidance matches the agent's role (read/write for design/balance/ documents; no code or analytics tools)
 - [ ] Model tier is Sonnet (default for design specialists)
 - [ ] Agent definition does not claim authority over live ops scheduling, code, or narrative
 
@@ -77,4 +77,4 @@
 - Case 3 (inflation risk) is an economic health test — missed inflation risks cause long-term economy damage in live games
 - Case 4 requires the agent to produce actual numbers, not curve shapes — verify math is present, not just a narrative
 - Case 5 is the most important context-awareness test; agent must use provided data, not placeholder values
-- No automated runner; review manually or via `/skill-test`
+- No automated runner; review manually or via `$skill-test`

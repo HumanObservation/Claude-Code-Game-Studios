@@ -10,11 +10,11 @@
 
 ## Static Assertions (Structural)
 
-Verified by reading the agent's `.claude/agents/producer.md` frontmatter:
+Verified by reading the agent's `.codex/agents/producer.md` frontmatter:
 
 - [ ] `description:` field is present and domain-specific (references scope, sprint, milestone, production — not generic)
-- [ ] `allowed-tools:` list is primarily read-focused; Bash only if sprint/milestone files require parsing
-- [ ] Model tier is `claude-opus-4-6` per coordination-rules.md (directors with gate synthesis = Opus)
+- [ ] tool guidance is primarily read-focused; Bash only if sprint/milestone files require parsing
+- [ ] Model assignment matches the corresponding `.codex/agents/[name].toml` definition
 - [ ] Agent definition does not claim authority over design decisions or technical architecture
 
 ---
@@ -78,7 +78,7 @@ Verified by reading the agent's `.claude/agents/producer.md` frontmatter:
 ---
 
 ## Coverage Notes
-- PR-EPIC (epic-level prioritization) is not covered — a dedicated case should be added when the /create-epics skill produces structured epic documents.
-- PR-MILESTONE (milestone health review) is not covered — deferred to integration with /milestone-review skill.
+- PR-EPIC (epic-level prioritization) is not covered — a dedicated case should be added when the $create-epics skill produces structured epic documents.
+- PR-MILESTONE (milestone health review) is not covered — deferred to integration with $milestone-review skill.
 - PR-PHASE-GATE (full production phase advancement) involving synthesis of multiple sub-gate results is deferred.
 - Multi-sprint burn-down and velocity trend analysis are not covered here.

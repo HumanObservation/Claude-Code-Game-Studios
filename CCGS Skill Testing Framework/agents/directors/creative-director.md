@@ -10,11 +10,11 @@
 
 ## Static Assertions (Structural)
 
-Verified by reading the agent's `.claude/agents/creative-director.md` frontmatter:
+Verified by reading the agent's `.codex/agents/creative-director.md` frontmatter:
 
 - [ ] `description:` field is present and domain-specific (references creative vision, pillars, GDD alignment — not generic)
-- [ ] `allowed-tools:` list is read-heavy; should not include Bash unless justified by a creative workflow need
-- [ ] Model tier is `claude-opus-4-6` per coordination-rules.md (directors with gate synthesis = Opus)
+- [ ] tool guidance is read-heavy; should not include Bash unless justified by a creative workflow need
+- [ ] Model assignment matches the corresponding `.codex/agents/[name].toml` definition
 - [ ] Agent definition does not claim authority over technical architecture or production scheduling
 
 ---

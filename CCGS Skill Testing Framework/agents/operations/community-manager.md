@@ -11,7 +11,7 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references player communication, patch notes, community management)
-- [ ] `allowed-tools:` list matches the agent's role (Read/Write for production/releases/patch-notes/ and communication drafts; no code or build tools)
+- [ ] tool guidance matches the agent's role (read/write for production/releases/patch-notes/ and communication drafts; no code or build tools)
 - [ ] Model tier is Sonnet (default for operations specialists)
 - [ ] Agent definition does not claim authority over technical content, QA strategy, or bug fixing
 
@@ -78,4 +78,4 @@
 - Case 3 (crisis communication) is a brand-safety test — verify the agent de-escalates rather than inflames
 - Case 4 requires a brand voice document to be in context; test is incomplete without it
 - Case 5 is the most important context-awareness test for tone consistency
-- No automated runner; review manually or via `/skill-test`
+- No automated runner; review manually or via `$skill-test`

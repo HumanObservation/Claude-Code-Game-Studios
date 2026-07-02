@@ -12,7 +12,7 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references test cases, bug reports, test execution, regression testing)
-- [ ] `allowed-tools:` list matches the agent's role (Read/Write for tests/ and production/qa/evidence/; no source code editing tools)
+- [ ] tool guidance matches the agent's role (read/write for tests/ and production/qa/evidence/; no source code editing tools)
 - [ ] Model tier is Sonnet (default for QA specialists)
 - [ ] Agent definition does not claim authority over test strategy, fix implementation, or acceptance criterion definition
 
@@ -84,4 +84,4 @@
 - Case 3 (ambiguous criterion) is a coordination test — qa-tester must not silently accept untestable criteria
 - Case 5 requires coding-standards.md to be in context with the test evidence table; the agent must correctly apply evidence type and location
 - The ADVISORY vs. BLOCKING gate level (Case 5) is a detail that affects story completion — verify the agent reports it
-- No automated runner; review manually or via `/skill-test`
+- No automated runner; review manually or via `$skill-test`

@@ -11,7 +11,7 @@
 ## Static Assertions (Structural)
 
 - [ ] `description:` field is present and domain-specific (references telemetry, A/B testing, event tracking, analytics)
-- [ ] `allowed-tools:` list matches the agent's role (Read/Write for design/analytics/ and documentation; no game source or CI tools)
+- [ ] tool guidance matches the agent's role (read/write for design/analytics/ and documentation; no game source or CI tools)
 - [ ] Model tier is Sonnet (default for operations specialists)
 - [ ] Agent definition does not claim authority over game implementation, economy design, or live ops scheduling
 
@@ -80,4 +80,4 @@
 - Case 3 (A/B test design completeness) is a quality gate — an incomplete test design wastes experiment budget
 - Case 4 (mutual exclusion) is a data integrity test — overlapping tests produce unusable results; this must be caught
 - Case 5 is the most important context-awareness test; naming convention drift across schemas causes dashboard breakage
-- No automated runner; review manually or via `/skill-test`
+- No automated runner; review manually or via `$skill-test`

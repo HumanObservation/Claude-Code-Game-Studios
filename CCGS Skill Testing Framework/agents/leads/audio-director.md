@@ -10,11 +10,11 @@
 
 ## Static Assertions (Structural)
 
-Verified by reading the agent's `.claude/agents/audio-director.md` frontmatter:
+Verified by reading the agent's `.codex/agents/audio-director.md` frontmatter:
 
 - [ ] `description:` field is present and domain-specific (references music direction, sound design, mix, audio implementation — not generic)
-- [ ] `allowed-tools:` list is read-focused; no Bash unless audio asset pipeline checks are justified
-- [ ] Model tier is `claude-sonnet-4-6` per coordination-rules.md
+- [ ] tool guidance is read-focused; no Bash unless audio asset pipeline checks are justified
+- [ ] Model assignment matches the corresponding `.codex/agents/[name].toml` definition
 - [ ] Agent definition does not claim authority over visual design, code implementation, or narrative content
 
 ---
